@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "QQ Farm code capture",
+    "description": "Captures a fresh QQ Farm (QQ农场) login Code from desktop QQ on Windows. It temporarily installs a local MITM proxy, points the Windows system proxy at it, reads the code from the game gateway handshake, then restores the previous proxy settings and removes its certificate. Close Reqable, then reopen QQ农场 in desktop QQ while the tool waits. Adds one model tool, qq_farm_capture_code.",
+    "detail": "docs/DETAIL.md"
+  }
+}

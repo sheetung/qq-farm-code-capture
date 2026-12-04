@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300">
+  <defs>
+    <linearGradient id="qfc-screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef5f1"/>
+      <stop offset="1" stop-color="#dcebe2"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="300" fill="none"/>
+  <!-- laptop -->
+  <rect x="70" y="86" width="230" height="140" rx="12" fill="url(#qfc-screen)" stroke="#2f8f4e" stroke-width="3"/>
+  <rect x="52" y="226" width="266" height="14" rx="7" fill="#c5d8cc"/>
+  <!-- sprout on screen -->
+  <path d="M185 196 V150" stroke="#2f8f4e" stroke-width="5" stroke-linecap="round"/>
+  <path d="M185 168 C165 168 154 154 154 136 C173 136 185 146 185 168 Z" fill="#3fae63"/>
+  <path d="M185 158 C205 158 216 144 216 126 C197 126 185 136 185 158 Z" fill="#2f8f4e"/>
+  <!-- arrow -->
+  <path d="M322 156 H392" stroke="#9aa7a0" stroke-width="6" stroke-linecap="round"/>
+  <path d="M392 156 L372 142 M392 156 L372 170" stroke="#9aa7a0" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <!-- key card -->
+  <rect x="420" y="92" width="150" height="128" rx="14" fill="#fff6e0" stroke="#d99a1b" stroke-width="3"/>
+  <circle cx="466" cy="146" r="17" fill="none" stroke="#d99a1b" stroke-width="7"/>
+  <path d="M479 159 L510 190" stroke="#d99a1b" stroke-width="7" stroke-linecap="round"/>
+  <path d="M500 180 L512 168 M507 187 L519 175" stroke="#d99a1b" stroke-width="7" stroke-linecap="round"/>
+  <!-- code lines on card -->
+  <path d="M440 108 H512" stroke="#e6c983" stroke-width="6" stroke-linecap="round"/>
+  <path d="M440 124 H488" stroke="#efd9a6" stroke-width="6" stroke-linecap="round"/>
+</svg>

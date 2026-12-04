@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "QQ农场抓 Code",
+    "description": "在 Windows 上从电脑版 QQ 抓取一次新的 QQ农场登录 Code。插件会临时安装本地中间人代理、把 Windows 系统代理指过去，从游戏网关握手请求里读出 code，随后恢复原有代理设置并删除自身证书。使用前请关闭 Reqable 等抓包工具，并在工具等待期间重新打开电脑版 QQ 里的 QQ农场。会新增一个模型工具 qq_farm_capture_code。",
+    "detail": "docs/DETAIL.md"
+  }
+}
