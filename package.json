@@ -14,7 +14,6 @@
     "index.js",
     "client.js",
     "lib",
-    "certs",
     "cordis.patch.yml",
     "locale/*.json",
     "docs",
