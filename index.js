@@ -43,6 +43,41 @@ const description =
   + 'or other capturing proxies closed. The call blocks until the code is captured or timeoutSec elapses. '
   + 'Windows + desktop QQ only.';
 
+function captureRouteHandler(req, res) {
+  const send = (statusCode, body) => {
+    res.statusCode = statusCode;
+    res.setHeader('content-type', 'application/json; charset=utf-8');
+    res.setHeader('cache-control', 'no-store');
+    res.end(JSON.stringify(body));
+  };
+  (async () => {
+    if (req.method !== 'POST' && req.method !== 'GET') {
+      send(405, { ok: false, error: 'Method Not Allowed' });
+      return;
+    }
+    if (captureInFlight) {
+      send(409, { ok: false, error: '已有一次抓取正在进行，请稍候。' });
+      return;
+    }
+    captureInFlight = true;
+    try {
+      const record = await captureCode({ port: 18000, timeoutSec: 120 });
+      send(200, {
+        ok: true,
+        code: record.code,
+        ver: record.ver || '',
+        openID: record.openID || '',
+        gatewayUrl: record.gatewayUrl || '',
+        port: record.port || null,
+      });
+    } catch (error) {
+      send(500, { ok: false, error: String((error && error.message) || error) });
+    } finally {
+      captureInFlight = false;
+    }
+  })();
+}
+
 export function apply(ctx) {
   ctx.tools.register({
     name: 'qq_farm_capture_code',
@@ -89,41 +124,19 @@ export function apply(ctx) {
   });
 
   // Browser bridge for the sidebar page: one click runs the same capture.
-  ctx.webServer.register({
-    kind: 'exact',
-    path: '/api/qq-farm-code-capture/run',
-    handler: async (req, res) => {
-      const send = (statusCode, body) => {
-        res.statusCode = statusCode;
-        res.setHeader('content-type', 'application/json; charset=utf-8');
-        res.setHeader('cache-control', 'no-store');
-        res.end(JSON.stringify(body));
-      };
-      if (req.method !== 'POST' && req.method !== 'GET') {
-        send(405, { ok: false, error: 'Method Not Allowed' });
-        return;
-      }
-      if (captureInFlight) {
-        send(409, { ok: false, error: '已有一次抓取正在进行，请稍候。' });
-        return;
-      }
-      captureInFlight = true;
-      try {
-        const record = await captureCode({ port: 18000, timeoutSec: 120 });
-        send(200, {
-          ok: true,
-          code: record.code,
-          ver: record.ver || '',
-          openID: record.openID || '',
-          gatewayUrl: record.gatewayUrl || '',
-          port: record.port || null,
-        });
-      } catch (error) {
-        send(500, { ok: false, error: String((error && error.message) || error) });
-      } finally {
-        captureInFlight = false;
-      }
-    },
-  });
+  ctx.effect(() => {
+    try {
+      const dispose = ctx.webServer.register({
+        kind: 'exact',
+        path: '/api/qq-farm-code-capture/run',
+        handler: captureRouteHandler,
+      });
+      return () => { try { if (typeof dispose === 'function') dispose(); } catch (e) { /* ignore */ } };
+    } catch (error) {
+      // A route left by a previous activation cannot be unregistered from here;
+      // tolerate it so the plugin still loads. A DSH restart gives a clean table.
+      if (String((error && error.message) || error).includes('duplicate')) return () => {};
+      throw error;
+    }
+  }, 'qq-farm-code-capture: web route');
 }
-
